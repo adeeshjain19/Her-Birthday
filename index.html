@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Twisha ♡</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #cfe8ff, #8ab6ff, #e6f0ff);
+      color: #2b2b2b;
+      display: flex;
+      justify-content: center;
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1080px;
+      padding: 20px 16px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart:nth-child(1) { left: 5%; animation-duration: 9s; font-size: 22px; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 11s; }
+    .heart:nth-child(3) { left: 40%; animation-duration: 13s; font-size: 20px; }
+    .heart:nth-child(4) { left: 60%; animation-duration: 10s; }
+    .heart:nth-child(5) { left: 80%; animation-duration: 12s; font-size: 24px; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+    .fade-in.delay-1 { animation-delay: 0.2s; }
+    .fade-in.delay-2 { animation-delay: 0.4s; }
+    .fade-in.delay-3 { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 12px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(255, 192, 203, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 40px);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .date {
+      margin-top: 8px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    nav {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    nav a {
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 193, 0.7);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title span.icon { font-size: 18px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 16px 16px 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 192, 203, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Intro overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      padding: 16px;
+    }
+    .intro-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .intro-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .intro-text {
+      font-size: 13px;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+    .intro-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      background: #ff9bb8;
+      cursor: pointer;
+    }
+
+    /* Floating names */
+    .floating-names {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255, 182, 193, 0.8);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+      z-index: 20;
+      animation: floatNames 4s ease-in-out infinite alternate;
+    }
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+      z-index: 30;
+    }
+    .music-toggle:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    @keyframes floatNames {
+      from { transform: translate(-50%, 0); }
+      to   { transform: translate(-50%, -6px); }
+    }
+
+    /* Hero polaroid + card */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .polaroid {
+      background: #fffdf8;
+      padding: 10px 10px 14px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 204, 213, 0.8);
+      transform: rotate(-2deg);
+    }
+    .polaroid-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+    .polaroid-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .polaroid-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .birthday-card {
+      position: relative;
+      background: linear-gradient(135deg, #ffd3e8, #ffe7b8);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      overflow: hidden;
+    }
+    .birthday-card-inner {
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+    .birthday-card h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .birthday-card p {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Wishes */
+    .wishes-text {
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .song-line {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #fff8ff;
+      border: 1px dashed rgba(255, 182, 193, 0.9);
+      font-size: 13px;
+      text-align: center;
+    }
+    .song-line .song-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+    .song-line .song-text {
+      font-size: 13px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      font-size: 13px;
+    }
+    .timeline-item {
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 182, 193, 0.6);
+    }
+    .timeline-item .month-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+    .timeline-item .detail {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Why she is special / things you love */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 240, 245, 0.95);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+    .love-list {
+      list-style: none;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 6px;
+    }
+    .love-list li::before {
+      content: "❤";
+      margin-right: 7px;
+      font-size: 12px;
+    }
+
+    /* Gallery slideshow */
+    .slideshow {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .gallery-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 182, 193, 0.7);
+      aspect-ratio: 3/4;
+      position: relative;
+    }
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-dots {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+    .dot.active {
+      width: 18px;
+      background: #ff9bb8;
+    }
+
+    /* Countdown */
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .count-item {
+      min-width: 70px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+      text-align: center;
+      font-size: 12px;
+    }
+    .count-number {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .count-label {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    /* Future section */
+    .future-list {
+      list-style: none;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .future-list li::before {
+      content: "✧";
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    /* Cake + surprise */
+    .cake-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .cake {
+      position: relative;
+      width: 120px;
+      height: 100px;
+      background: #ffb6c1;
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      overflow: visible;
+      transform-origin: center bottom;
+      transition: transform 0.2s ease;
+    }
+    .cake::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 8px;
+      right: 8px;
+      height: 20px;
+      background: #ffe4e1;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+    }
+    .candle {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 26px;
+      background: #fff;
+      border-radius: 999px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+    }
+    .flame {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #fff7c4, #ffb347);
+      border-radius: 50% 50% 50% 50%;
+      animation: flicker 0.8s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+      to   { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    }
+    .cake-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      background: #ff9bb8;
+      cursor: pointer;
+    }
+
+    .surprise-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fff8fb;
+      border: 1px dashed rgba(255, 182, 193, 0.9);
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+    .surprise-box.visible {
+      display: block;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .hold-btn {
+      margin-top: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,182,193,0.9);
+      background: #ffe4f1;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Virtual hug & kiss overlay */
+    .virtual-hug-kiss {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 60;
+      animation: hkFade 1.8s ease-out forwards;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.8), transparent);
+    }
+    .virtual-hug-kiss-inner {
+      font-size: 40px;
+      text-align: center;
+      animation: hkScale 0.8s ease-out;
+    }
+    .virtual-hug-kiss-inner span {
+      display: block;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    @keyframes hkScale {
+      from { transform: scale(0.6); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    @keyframes hkFade {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Floating mini hearts for hug/kiss */
+    .mini-heart {
+      position: fixed;
+      font-size: 18px;
+      z-index: 61;
+      animation: miniHeartUp 1.6s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes miniHeartUp {
+      from { transform: translateY(0); opacity: 1; }
+      to   { transform: translateY(-80px); opacity: 0; }
+    }
+
+    /* Love letter modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal {
+      max-width: 680px;
+      width: 100%;
+      max-height: 80vh;
+      background: #fffdf8;
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      border: 1px solid rgba(255, 204, 170, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+    .modal h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 193, 0.9);
+      background: #ffe7f0;
+      cursor: pointer;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      background: #ffb6c1;
+      opacity: 0.9;
+      border-radius: 2px;
+      animation: confetti-fall 2.4s linear forwards;
+      z-index: 50;
+    }
+    .confetti-piece:nth-child(3n) { background: #ffd54f; }
+    .confetti-piece:nth-child(4n) { background: #b39ddb; }
+    @keyframes confetti-fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(340deg); opacity: 0; }
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .signature {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 600px) {
+      .page { padding: 16px 10px 40px; }
+      header { padding: 24px 8px 16px; }
+      nav { gap: 6px; font-size: 12px; }
+      nav a { padding: 5px 10px; }
+      .card { padding: 12px 12px 16px; }
+      .section { margin-top: 22px; }
+      .section-title { font-size: 16px; }
+      .wishes-text,
+      .love-list,
+      .future-list { font-size: 13px; }
+      .floating-names { font-size: 13px; bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- background music -->
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+
+  <!-- floating hearts -->
+  <div class="heart">❤</div>
+  <div class="heart">♡</div>
+  <div class="heart">❤</div>
+  <div class="heart">♡</div>
+  <div class="heart">❤</div>
+
+  <!-- floating names -->
+  <div class="floating-names">Adeesh ❤️ Twisha</div>
+
+  <button class="music-toggle" id="musicToggle">▶ Play song</button>
+
+  <!-- Intro overlay -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-card">
+      <div class="intro-title">Hi birthday girl 🎁</div>
+      <div class="intro-text">
+        This little page is just for you. Tap below to open your surprise –
+        full of memories, wishes and soft love.
+      </div>
+      <button class="intro-btn" id="enterBtn">Open your surprise ✨</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <header class="fade-in">
+      <div class="tag">Happy Birthday, my love 🎂</div>
+      <h1>Happy Birthday, Twisha ♡</h1>
+      <p class="subtitle">
+        Another year of you existing in this world – and somehow I got lucky enough to be part of it.
+      </p>
+      <nav>
+        <a href="#wishes">Wishes</a>
+        <a href="#memories">Memories</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#special">You</a>
+        <a href="#future">Future</a>
+        <a href="#cake">Cake</a>
+      </nav>
+    </header>
+
+    <!-- HERO: polaroid + birthday card -->
+    <section class="section fade-in delay-1" id="top">
+      <div class="card hero-grid">
+        <div class="polaroid">
+          <div class="polaroid-inner">
+            <img src="photo6.jpg" alt="Twisha and Adeesh" />
+          </div>
+          <div class="polaroid-caption">birthday girl + her favourite boy ✧</div>
+        </div>
+        <div class="birthday-card">
+          <div class="birthday-card-inner">
+            <h2>Dear Twisha,</h2>
+            <p>
+              On your birthday, I don’t just want to wish you a "happy birthday".
+              I want to thank you for existing, for smiling the way you do, for
+              laughing at my stupid jokes, for holding my hand, for trusting me,
+              for being you.
+            </p>
+            <p style="margin-top: 8px;">
+              This page is everything I couldn’t say in one message – so scroll slowly,
+              it’s all for you. ♡
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHES MESSAGE PAGE -->
+    <section class="section fade-in delay-2" id="wishes">
+      <h2 class="section-title"><span class="icon">💌</span>Birthday wishes for you</h2>
+      <div class="card">
+        <div class="wishes-text">
+Happy Birthday, my Twisha.
+
+I wish you soft mornings, calm nights, stress-free days,
+Laughs that make your stomach hurt,
+Warm hugs after long, exhausting days,
+And a life where you never feel alone – because you’ll always have me.
+
+I wish that your favourite songs randomly play at the right moments,
+your favourite food appears on the days you crave it,
+and that every birthday from now on feels a little more "ours"
+than just "yours".
+
+Most of all, I wish you peace in your heart,
+confidence in your dreams,
+and a reminder on every bad day
+that you are loved so much more than you realise.
+        </div>
+        <div class="song-line">
+          <div class="song-tag">Inspired by your song “Diamond Ni” 💎</div>
+          <div class="song-text">
+            To the world you might be just one girl…
+            but to me, you shine rarer than any diamond.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORIES TIMELINE -->
+    <section class="section fade-in" id="memories">
+      <h2 class="section-title"><span class="icon">🗓</span>Our memories this year</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="month-label">Early days</div>
+            <div class="detail">Random chats turned into late-night talks, and suddenly you were my favourite notification.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Little dates</div>
+            <div class="detail">Cafés, walks, train rides, shared food – all tiny moments that became big memories.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Comfort</div>
+            <div class="detail">Slowly, "you and me" started feeling like home – a place I could always come back to.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Ups & downs</div>
+            <div class="detail">We had our fights, our overthinking, our distance – but we still found our way back to each other.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Stronger us</div>
+            <div class="detail">We learned to communicate, to say sorry, to hold on a little tighter instead of giving up.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Your birthday</div>
+            <div class="detail">Here we are – celebrating another year of you, with me loving you more than ever.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="section fade-in" id="countdown">
+      <h2 class="section-title"><span class="icon">⏳</span>Next year of you & me</h2>
+      <div class="card">
+        <p style="font-size: 13px;">
+          Just a fun countdown for the next 365 days I get to spend being yours.
+        </p>
+        <div class="countdown-box">
+          <div class="count-item">
+            <div class="count-number" id="days">0</div>
+            <div class="count-label">Days</div>
+          </div>
+          <div class="count-item">
+            <div class="count-number" id="hours">0</div>
+            <div class="count-label">Hours</div>
+          </div>
+          <div class="count-item">
+            <div class="count-number" id="minutes">0</div>
+            <div class="count-label">Minutes</div>
+          </div>
+          <div class="count-item">
+            <div class="count-number" id="seconds">0</div>
+            <div class="count-label">Seconds</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SLIDESHOW -->
+    <section class="section fade-in" id="gallery">
+      <h2 class="section-title"><span class="icon">📸</span>Our little gallery</h2>
+      <div class="card slideshow">
+        <div class="gallery-frame">
+          <img id="galleryImage" src="IMG-20251130-WA0008.jpg" alt="Our photo">
+        </div>
+        <div class="slide-dots">
+          <div class="dot active" data-index="0"></div>
+          <div class="dot" data-index="1"></div>
+          <div class="dot" data-index="2"></div>
+          <div class="dot" data-index="3"></div>
+          <div class="dot" data-index="4"></div>
+          <div class="dot" data-index="5"></div>
+          <div class="dot" data-index="6"></div>
+          <div class="dot" data-index="7"></div>
+        </div>
+        <p style="font-size: 12px; text-align: center; margin-top: 6px; opacity: 0.8;">
+          (The photos will keep changing automatically – just like all the moments we still have left to live.)
+        </p>
+      </div>
+    </section>
+
+    <!-- WHY SHE IS SPECIAL & THINGS YOU LOVE -->
+    <section class="section fade-in" id="special">
+      <h2 class="section-title"><span class="icon">⭐</span>Why you’re special to me</h2>
+      <div class="card">
+        <p style="font-size: 13px;">Just a small list, because if I truly start counting, we’ll need a whole other website:</p>
+        <div class="pill-list">
+          <div class="pill">Your laugh</div>
+          <div class="pill">Your eyes</div>
+          <div class="pill">Your hugs</div>
+          <div class="pill">Your patience</div>
+          <div class="pill">Your care</div>
+          <div class="pill">Your softness</div>
+          <div class="pill">Your chaotic brain</div>
+          <div class="pill">Your protective side</div>
+        </div>
+        <ul class="love-list">
+          <li>The way you get excited over small things and make them feel huge.</li>
+          <li>How you overthink a lot but still show up with so much love.</li>
+          <li>The way you look at me when you think I’m not noticing.</li>
+          <li>Your random voice notes that make everything feel lighter.</li>
+          <li>The fact that even on your bad days, you still try for the people you love.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUTURE WITH YOU -->
+    <section class="section fade-in" id="future">
+      <h2 class="section-title"><span class="icon">🌙</span>Little dreams with you</h2>
+      <div class="card">
+        <ul class="future-list">
+          <li>More birthdays where I get to be the first one to hug you.</li>
+          <li>Random late-night calls where we talk about everything and nothing.</li>
+          <li>Travels, cafés, stations, sunsets – and you in all of them.</li>
+          <li>Being the person you run to when the world gets too loud.</li>
+          <li>Building a future where "you & me" always feels safe and constant.</li>
+        </ul>
+        <button class="btn-soft" id="openLetter">💌 Read your birthday letter</button>
+      </div>
+    </section>
+
+    <!-- CAKE & SURPRISE -->
+    
+    <!-- LDR SECTION -->
+    <section class="section fade-in" id="ldr">
+      <h2 class="section-title"><span class="icon">💞</span>Even from miles away…</h2>
+      <div class="card">
+        <div style="white-space: pre-line; font-size:14px; line-height:1.8;">
+It’s your first birthday with me in your life —
+and even though we’re far away this time,
+my heart hasn’t stepped back even a single inch.
+
+Miles are between us, but love is still here,
+soft, warm and growing quietly every day.
+
+Some days the distance hurts,
+I wish I could be there to hug you instead of sending texts,
+to wipe your tears, laugh beside you,
+and cut the cake with frosting on your nose 🤭
+
+But maybe this chapter is here to show us something —
+that love is more than touch, more than meeting,
+it’s choosing each other again and again, even when distance tries to test us.
+
+So here I am, celebrating you from far away,
+creating this little world where you can feel me near,
+because loving you has never required distance to disappear —
+it just required *you*. 💗
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section fade-in" id="cake">
+      <h2 class="section-title"><span class="icon">🎂</span>Your cake & a tiny surprise</h2>
+      <div class="card">
+        <div class="cake-wrapper">
+          <div class="cake" id="cake">
+            <div class="candle">
+              <div class="flame" id="flame"></div>
+            </div>
+          </div>
+          <button class="cake-btn" id="blowBtn">Blow the candle ✨</button>
+        </div>
+        <div style="margin-top: 12px; font-size: 13px; text-align: center;">
+          And once you're done making a wish, hold the button below to see something I really mean...
+        </div>
+        <div style="text-align: center;">
+          <button class="hold-btn" id="holdBtn">Tap & hold to reveal 💖</button>
+        </div>
+        <div class="surprise-box" id="surpriseBox">
+          No matter how many birthdays pass,
+          no matter how much time changes us,
+          I hope I’m always someone you feel happy to call "mine"
+          – because I am so, so proud to call you "my person".
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Happy Birthday, Twisha. You deserve all the soft things in this world. ✨</div>
+      <div class="signature">With all my love, <strong>Adeesh</strong></div>
+    </footer>
+  </div>
+
+  <!-- Love letter modal -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="modal">
+      <button class="modal-close" id="closeLetter">&times;</button>
+      <h3>My birthday letter to you</h3>
+      <div class="modal-scroll">
+My Twisha,
+
+Another year of you. Another chance for me to sit here
+and try to put into words how grateful I am that you exist.
+
+You have no idea how much light you bring – not just to my days,
+but to my mind, my moods, my future. Somehow you’ve become a part of
+everything I imagine ahead.
+
+On your birthday, I don’t just think about you growing older,
+I think about how our story has grown too.
+From the silly moments, the selfies, the random calls,
+to the deeper talks, the tears, the apologies, the "let’s fix this together".
+
+You’re not perfect, I’m not perfect, we’re not perfect –
+but there’s something so real and warm about us.
+And I wouldn’t trade that for anything.
+
+I want this year to be a little kinder to you:
+more peace in your heart,
+more people who choose you the way you deserve,
+more days where you look at yourself and think,
+"yeah, I’m actually doing okay".
+
+Whenever you doubt yourself, remember this:
+there’s a version of me sitting somewhere,
+smiling like an idiot, just because you exist.
+
+Thank you for another year of your life,
+for letting me be a small part of it,
+for trusting me with your soft side,
+for staying, even when things weren’t easy.
+
+Happy Birthday, my love.
+May we keep collecting small moments
+until they become a lifetime.
+
+Always, always cheering for you,
+and always, always yours.
+
+With all my heart,
+Adeesh ♡
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    function updateMusicButton() {
+      if (!musicToggle) return;
+      musicToggle.textContent = isPlaying ? '⏸ Pause song' : '▶ Play song';
+    }
+
+    function playMusic() {
+      if (!music) return;
+      music.volume = 0.8;
+      music.play().then(() => {
+        isPlaying = true;
+        updateMusicButton();
+      }).catch(() => {});
+    }
+
+    // Intro + confetti
+    const introOverlay = document.getElementById('introOverlay');
+    const enterBtn = document.getElementById('enterBtn');
+
+    function launchConfetti() {
+      const colors = ['#ffb6c1', '#ffd54f', '#b39ddb', '#80deea'];
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.7) + 's';
+        piece.style.transform = 'translateY(0) rotate(' + (Math.random()*360) + 'deg)';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2600);
+      }
+    }
+
+    enterBtn.addEventListener('click', () => {
+      introOverlay.style.display = 'none';
+      playMusic();
+      launchConfetti();
+    });
+
+    if (musicToggle) {
+      musicToggle.addEventListener('click', () => {
+        if (!music) return;
+        if (music.paused) {
+          music.play().then(() => {
+            isPlaying = true;
+            updateMusicButton();
+          }).catch(() => {});
+        } else {
+          music.pause();
+          isPlaying = false;
+          updateMusicButton();
+        }
+      });
+      updateMusicButton();
+    }
+
+    // Countdown (next 365 days)
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    const now = new Date();
+    const target = new Date(now.getTime() + 365*24*60*60*1000);
+
+    function updateCountdown() {
+      const current = new Date();
+      const diff = target - current;
+
+      if (diff <= 0) return;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (24*3600));
+      const hours = Math.floor((totalSeconds % (24*3600)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = hours.toString().padStart(2, '0');
+      minutesEl.textContent = minutes.toString().padStart(2, '0');
+      secondsEl.textContent = seconds.toString().padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Gallery auto slideshow
+    const galleryImage = document.getElementById('galleryImage');
+    const dots = document.querySelectorAll('.dot');
+    const galleryPhotos = [
+      'IMG-20251130-WA0008.jpg',
+      'IMG-20251130-WA0009.jpg',
+      'IMG-20251130-WA0021.jpg',
+      'WhatsApp Image 2025-07-30 at 21.11.10_46d0ed93.jpg',
+      'photo7.jpg',
+      'photo5.jpg',
+      'photo2.jpg',
+      'photo6.jpg'
+    ];
+    let currentPhotoIndex = 0;
+
+    function showPhoto(index) {
+      currentPhotoIndex = index;
+      galleryImage.src = galleryPhotos[index];
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        showPhoto(idx);
+      });
+    });
+
+    setInterval(() => {
+      let nextIndex = currentPhotoIndex + 1;
+      if (nextIndex >= galleryPhotos.length) nextIndex = 0;
+      showPhoto(nextIndex);
+    }, 4000);
+
+    // Cake + candle + surprise
+    const cake = document.getElementById('cake');
+    const flame = document.getElementById('flame');
+    const blowBtn = document.getElementById('blowBtn');
+    const holdBtn = document.getElementById('holdBtn');
+    const surpriseBox = document.getElementById('surpriseBox');
+    let blowed = false;
+
+    blowBtn.addEventListener('click', () => {
+      if (blowed) return;
+      blowed = true;
+      flame.style.display = 'none';
+      cake.style.transform = 'scale(1.05) translateY(-3px)';
+      launchConfetti();
+      setTimeout(() => {
+        cake.style.transform = 'scale(1)';
+      }, 400);
+    });
+
+    let holdTimeout;
+    function showSurprise() {
+      surpriseBox.classList.add('visible');
+      showHugKissAnimation();
+    }
+    function hideSurprise() {
+      surpriseBox.classList.remove('visible');
+    }
+
+    holdBtn.addEventListener('mousedown', () => {
+      holdTimeout = setTimeout(showSurprise, 700);
+    });
+    holdBtn.addEventListener('mouseup', () => {
+      clearTimeout(holdTimeout);
+    });
+    holdBtn.addEventListener('mouseleave', () => {
+      clearTimeout(holdTimeout);
+    });
+
+    holdBtn.addEventListener('touchstart', () => {
+      holdTimeout = setTimeout(showSurprise, 700);
+    }, {passive: true});
+    holdBtn.addEventListener('touchend', () => {
+      clearTimeout(holdTimeout);
+    });
+
+    // Virtual hug & kiss animation
+    function showHugKissAnimation() {
+      const overlay = document.createElement('div');
+      overlay.className = 'virtual-hug-kiss';
+      overlay.innerHTML = '<div class="virtual-hug-kiss-inner">🤗💋<span>virtual hug & kiss from me to you</span></div>';
+      document.body.appendChild(overlay);
+
+      // floating little hearts
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement('div');
+        h.className = 'mini-heart';
+        h.textContent = i % 2 === 0 ? '💕' : '💖';
+        const randX = 40 + Math.random() * 20; // around center
+        const randY = 50 + Math.random() * 10; // near middle
+        h.style.left = randX + 'vw';
+        h.style.top = randY + 'vh';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1600);
+      }
+
+      setTimeout(() => {
+        overlay.remove();
+      }, 1800);
+    }
+
+    // Love letter modal
+    const modal = document.getElementById('letterModal');
+    const openLetter = document.getElementById('openLetter');
+    const closeLetter = document.getElementById('closeLetter');
+
+    openLetter.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    closeLetter.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
